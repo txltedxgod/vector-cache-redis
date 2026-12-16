@@ -2,20 +2,33 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
-[![CI](https://github.com/txltedxgod/vector-cache-redis/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/vector-cache-redis/actions)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
+In-memory semantic vector cache exposed via **FastAPI** (`src/main.py`) using deterministic feature hashing (word unigrams + character trigrams), `OrderedDict` LRU eviction, monotonic TTL, and namespaces.
 
-High-throughput semantic vector cache in Python 3.11+ for LLM API cost reduction with deterministic feature-hashed embeddings, `OrderedDict` `O(1)` LRU eviction, monotonic TTL expiration, namespace isolation, and pipeline batch endpoints.
+> **Note**: Despite the repository name, the current implementation stores vectors in memory (`OrderedDict`) without an external Redis server.
 
-## Features
-- **Semantic Feature Hashing**: L2-normalized word unigrams + character trigrams compute meaningful cosine similarity for paraphrased queries (zero external model overhead).
-- **LRU + TTL State Machine**: `O(1)` access reordering, capacity-bounded eviction, automatic expiration sweeps, and hit-rate / eviction telemetry.
-- **Namespace Isolation & Pipelining**: Isolate caches by tenant or LLM model (`namespace`) and execute batch `pipeline/store` & `pipeline/lookup`.
-- **REST API**: `/health`, `POST /api/v1/cache/store`, `POST /api/v1/cache/lookup`, `POST /api/v1/cache/pipeline/{store,lookup}`, `DELETE /api/v1/cache`, `GET /api/v1/cache/stats`.
+---
 
 ## Quick Start
+
 ```bash
+pip install -r requirements.txt
+uvicorn src.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+### Docker Compose
+
+```bash
+docker compose up --build
+```
+
+## Testing & Linting
+
+```bash
+pip install -r requirements.txt pytest ruff httpx
 ruff check .
 pytest -v tests/
 ```
+
+## License
+
+[MIT](LICENSE)
