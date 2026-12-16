@@ -1,5 +1,7 @@
 # vector-cache-redis
 
+[English](README.md) · [Українська](README.uk.md)
+
 [![CI](https://github.com/txltedxgod/vector-cache-redis/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/vector-cache-redis/actions)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
